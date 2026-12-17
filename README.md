@@ -193,3 +193,8 @@ O funcionamento é o seguinte:
 Desenvolvido como projeto acadêmico.
 
 **NotePadley — Suas ideias, organizadas.**
+
+
+**Alunos.**
+1. Cayo da Costa Moura Nº 09
+2. Joshua Dantas Santos Nº 24
