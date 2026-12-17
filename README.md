@@ -188,13 +188,9 @@ O funcionamento é o seguinte:
 - O banco de dados local também não é incluído no repositório.
 - A conta administrativa é criada automaticamente pelos seeders.
 
-## Autor
+## Autores
 
-Desenvolvido como projeto acadêmico.
-
-**NotePadley — Suas ideias, organizadas.**
-
-
-**Alunos.**
 1. Cayo da Costa Moura Nº 09
 2. Joshua Dantas Santos Nº 24
+
+**NotePadley — Suas ideias, organizadas.**
