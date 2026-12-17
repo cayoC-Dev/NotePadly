@@ -14,28 +14,20 @@
             </div>
 
             <div class="mb-8 grid grid-cols-1 gap-5 sm:grid-cols-3">
-
                 <div class="rounded-2xl border bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
                     <p class="text-sm text-gray-500">Total de usuários</p>
-                    <p class="mt-3 text-3xl font-bold text-gray-900 dark:text-white">
-                        {{ $totalUsers }}
-                    </p>
+                    <p class="mt-3 text-3xl font-bold text-gray-900 dark:text-white">{{ $totalUsers }}</p>
                 </div>
 
                 <div class="rounded-2xl border bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
                     <p class="text-sm text-gray-500">Contas ativas</p>
-                    <p class="mt-3 text-3xl font-bold text-green-600">
-                        {{ $activeUsers }}
-                    </p>
+                    <p class="mt-3 text-3xl font-bold text-green-600">{{ $activeUsers }}</p>
                 </div>
 
                 <div class="rounded-2xl border bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
                     <p class="text-sm text-gray-500">Contas inativas</p>
-                    <p class="mt-3 text-3xl font-bold text-red-600">
-                        {{ $inactiveUsers }}
-                    </p>
+                    <p class="mt-3 text-3xl font-bold text-red-600">{{ $inactiveUsers }}</p>
                 </div>
-
             </div>
 
             <div class="overflow-hidden rounded-2xl border bg-white dark:border-gray-800 dark:bg-gray-900">
@@ -74,40 +66,42 @@
 
                                     <td class="px-6 py-4">
                                         @if ($user->active)
-                                            <span class="text-green-600">Ativo</span>
+                                            <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700 dark:bg-green-500/10 dark:text-green-400">
+                                                Ativo
+                                            </span>
                                         @else
-                                            <span class="text-red-600">Aguardando aprovação</span>
+                                            <span class="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700 dark:bg-red-500/10 dark:text-red-400">
+                                                Aguardando aprovação
+                                            </span>
                                         @endif
                                     </td>
 
                                     <td class="px-6 py-4">
                                         @if ($user->role !== 'admin')
-                                            <div class="flex flex-wrap items-center gap-3">
+                                            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
 
                                                 <a href="{{ route('admin.users.edit', $user) }}"
-                                                   class="text-violet-600 hover:text-violet-800">
+                                                   style="display: inline-block; background-color: #7c3aed; color: white; padding: 9px 16px; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none;">
                                                     Editar
                                                 </a>
 
                                                 @if ($user->active)
-                                                    <form action="{{ route('admin.users.deactivate', $user) }}"
-                                                          method="POST">
+                                                    <form action="{{ route('admin.users.deactivate', $user) }}" method="POST">
                                                         @csrf
                                                         @method('PATCH')
 
                                                         <button type="submit"
-                                                                class="text-orange-600 hover:text-orange-800">
+                                                                style="display: inline-block; background-color: #f97316; color: white; padding: 9px 16px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;">
                                                             Desativar
                                                         </button>
                                                     </form>
                                                 @else
-                                                    <form action="{{ route('admin.users.activate', $user) }}"
-                                                          method="POST">
+                                                    <form action="{{ route('admin.users.activate', $user) }}" method="POST">
                                                         @csrf
                                                         @method('PATCH')
 
                                                         <button type="submit"
-                                                                class="font-semibold text-green-600 hover:text-green-800">
+                                                                style="display: inline-block; background-color: #16a34a; color: white; padding: 9px 16px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;">
                                                             Ativar
                                                         </button>
                                                     </form>
@@ -121,7 +115,7 @@
                                                         @method('DELETE')
 
                                                         <button type="submit"
-                                                                class="text-red-600 hover:text-red-800">
+                                                                style="display: inline-block; background-color: #dc2626; color: white; padding: 9px 16px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;">
                                                             Excluir
                                                         </button>
                                                     </form>
@@ -140,4 +134,3 @@
         </div>
     </div>
 </x-app-layout>
-  
