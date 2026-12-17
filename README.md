@@ -1,59 +1,195 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# NotePadley
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Um espaço para guardar anotações, organizar conhecimentos e manter informações importantes sempre ao alcance.
 
-## About Laravel
+## Sobre o projeto
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+O **NotePadley** é uma aplicação web desenvolvida com Laravel, voltada para a criação, organização e gerenciamento de anotações pessoais.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+O sistema possui autenticação de usuários, gerenciamento de notas, categorias, etiquetas e anexos, além de uma área administrativa responsável pelo gerenciamento das contas cadastradas.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Funcionalidades
 
-## Learning Laravel
+### Usuários
+- Cadastro de usuários.
+- Login e autenticação.
+- Aprovação de novas contas pelo administrador.
+- Edição de informações do perfil.
+- Alteração de senha.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Anotações
+- Criar, visualizar, editar e excluir anotações.
+- Organizar anotações por categorias.
+- Utilizar etiquetas para facilitar a organização.
+- Marcar anotações como favoritas.
+- Anexar arquivos às anotações.
+- Baixar e excluir anexos.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Administração
+- Painel administrativo.
+- Visualização da quantidade de usuários.
+- Listagem de usuários cadastrados.
+- Ativação e desativação de contas.
+- Edição de informações dos usuários.
+- Exclusão de usuários.
 
-## Laravel Sponsors
+## Tecnologias utilizadas
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- PHP
+- Laravel 12
+- SQLite
+- Blade
+- Tailwind CSS
+- Alpine.js
+- Vite
+- JavaScript
+- HTML5
+- CSS3
 
-### Premium Partners
+## Requisitos
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Antes de instalar o projeto, certifique-se de possuir:
 
-## Contributing
+- PHP 8.2 ou superior.
+- Composer.
+- Node.js e npm.
+- Extensões PHP necessárias para o Laravel, incluindo `pdo_sqlite` e `sqlite3`.
+- Git.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Instalação
 
-## Code of Conduct
+As instruções abaixo podem ser utilizadas tanto em ambientes Linux quanto Windows, respeitando os comandos específicos de cada sistema.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 1. Clonar o repositório
 
-## Security Vulnerabilities
+```bash
+git clone https://github.com/cayoC-Dev/NotePadly.git
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Entre na pasta do projeto:
 
-## License
+```bash
+cd NotePadly
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 2. Instalar as dependências PHP
+
+```bash
+composer install
+```
+
+### 3. Configurar o arquivo de ambiente
+
+Copie o arquivo de exemplo `.env.example` para `.env`.
+
+**Linux:**
+
+```bash
+cp .env.example .env
+```
+
+**Windows (CMD):**
+
+```cmd
+copy .env.example .env
+```
+
+### 4. Gerar a chave da aplicação
+
+```bash
+php artisan key:generate
+```
+
+### 5. Configurar o banco de dados SQLite
+
+No arquivo `.env`, confira se a conexão está configurada para SQLite:
+
+```env
+DB_CONNECTION=sqlite
+```
+
+Crie o arquivo do banco de dados.
+
+**Linux:**
+
+```bash
+touch database/database.sqlite
+```
+
+**Windows (CMD):**
+
+```cmd
+type nul > database\database.sqlite
+```
+
+### 6. Executar as migrations e seeders
+
+```bash
+php artisan migrate --seed
+```
+
+Esse comando cria as tabelas necessárias e executa os seeders do projeto.
+
+O `DatabaseSeeder` chama automaticamente o `AdminSeeder`, responsável por criar a conta administrativa inicial.
+
+### 7. Instalar as dependências do frontend
+
+```bash
+npm install
+```
+
+### 8. Compilar os arquivos do frontend
+
+```bash
+npm run build
+```
+
+### 9. Iniciar a aplicação
+
+```bash
+php artisan serve
+```
+
+Acesse pelo navegador:
+
+```text
+http://localhost:8000
+```
+
+## Acesso administrativo
+
+Após executar as migrations e os seeders, a conta administrativa inicial estará disponível:
+
+| Campo | Informação |
+|---|---|
+| E-mail | admin@admin.com |
+| Senha | admin123 |
+| Tipo de conta | Administrador |
+
+**Importante:** essas credenciais são destinadas exclusivamente à demonstração e avaliação do projeto. Em ambientes reais, devem ser alteradas.
+
+## Aprovação de novos usuários
+
+O cadastro de novos usuários não libera acesso imediato ao sistema.
+
+O funcionamento é o seguinte:
+
+1. O usuário realiza o cadastro.
+2. A conta é criada com status inativo.
+3. O administrador acessa o painel administrativo.
+4. O administrador ativa a conta.
+5. Após a aprovação, o usuário pode realizar o login normalmente.
+
+## Observações
+
+- O banco de dados utilizado é SQLite.
+- Os arquivos anexados às notas são armazenados no disco privado da aplicação.
+- O arquivo `.env` não é enviado ao repositório por conter configurações locais e informações sensíveis.
+- O banco de dados local também não é incluído no repositório.
+- A conta administrativa é criada automaticamente pelos seeders.
+
+## Autor
+
+Desenvolvido como projeto acadêmico.
+
+**NotePadley — Suas ideias, organizadas.**
